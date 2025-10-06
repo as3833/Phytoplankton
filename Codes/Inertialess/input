@@ -1,0 +1,175 @@
+
+ input.dat
+
+! Parameters are read using a namelist statement.
+! Blank lines and commented lines are ignored.
+! Location of the parameters in the list is not important.
+
+&PARAMETERS
+Start_for_first_time=1	! Is it a restart or a new run 
+
+! Distribution of processors and extent of computational domain
+NProcX  = 4
+NProcY  = 5
+NProcZ  = 1
+ASratio = 1.001d0     ! aspect ratio of fibre
+RadOuter = 100.d0    ! radius of the outer sphere
+
+! Grid sizes
+Nx      = 121
+Ny      = 101	! Ny should preferably be odd
+Nz      = 51	! Nz should necessarily be odd
+Ng=5 ! Gauss points for Volume integral
+Ng2=3
+xform= -0.5d0
+yform= -1.5d0
+Nxinternalmax=10
+Nxinternalmin=5
+
+! Time discretization
+deltat = 1e-3
+EndTime = 1000.d0     ! When to stop simulation
+CFL=5.d0
+mindeltat=1e-4
+slowlystart=1	     ! Should simulation start with small time steps at first
+InitialTransientstart = 0
+InitialTransientend   = 5
+adaptivetimestep=1
+MaxStep   = 1000000    ! maximum number of time steps
+
+! Newtonian solvent viscosity, and, fluid & particle density
+! Density of fluid and particle to set the difference for gravity to act: Gravity force will be
+! gravity_Imposed*Volume*(densityparticle-densityfluid), Volume=4/3*pi*Asratio (radius is 1)
+densityparticle=1.d0
+densityfluid=0.d0
+mu2=1.d0
+! Viscoelastic properties 
+De = 0.01d0
+Bi = 0.2d0
+PolymerL=50.d0
+polyConcDricWt=1.d0
+polyConcNeumWt=0.d0
+polyConcSurfDric=1.d0
+polyConcSurfGrad=0.d0
+alphaGeisekus=0.1d0
+Oldroyd=0
+fenep=0
+feneCR=0
+Geisekus=1
+EVP=0
+Peclet_polymer_c=1.d0
+
+! What would the simulation do
+viscsolve=1
+partdynamics=1
+PISTRegionsCalculations=0
+
+! Starting orientation, Initial Euler Angles (degrees)
+Startflowdirection=0
+EULthtdeg=90.d0
+EULphideg=0.d0
+EULpsideg=0.d0
+
+! Constraints on particle motion
+! To move at above prescribed velocity/ angular velocity make fixtranslation= torqueFree =0, rotateatprescribed =1
+! and fixtranslation= forceFree=0, moveatprescribed=1
+! To keep things fixed make torqueFree =0, fixrotation=1  and forceFree=0, fixtranslation=1
+! To allow Force or torque free, make torqueFree=1, forceFree=1 (rest of parameters won't matter)
+fixrotation=0
+fixtranslation=0
+forceFree=1
+torqueFree=1
+rotateatprescribed=0
+moveatprescribed=0
+
+! Imposed particle angular Velocities (cartesian) of the particle in lab frame
+OmegaX_Imposed=0.d0
+OmegaY_Imposed=0.d0
+OmegaZ_Imposed=0.d0
+! Imposed particle translational Velocities (cartesian) of the particle in lab frame
+Uparticle_Imposed=0.d0
+Vparticle_Imposed=0.d0
+Wparticle_Imposed=0.d0
+! Imposed uniform far-field Velocities (cartesian) in lab frame
+U_far_Imposed=0.d0
+V_far_Imposed=0.d0
+W_far_Imposed=0.d0
+! Imposed far field Velocity Gradients (cartesian)  in lab frame
+Fardudx=0.d0
+Fardudy=0.d0
+Fardudz=0.d0
+Fardvdx=0.d0
+Fardvdy=0.d0
+Fardvdz=0.d0
+Fardwdx=0.d0
+Fardwdy=0.d0
+Fardwdz=0.d0
+
+! Laplacian operator: spatial discretization order 
+LagOrderLapX=4
+LagOrderLapY=4
+LagOrderLapZ=4
+! vel to pressure grid differential or interpolation: spatial discretization order 
+LagOrderv2PX=4
+LagOrderv2PY=6
+LagOrderv2PZ=8
+! pressure to vel grid differential or interpolation: spatial discretization order 
+LagOrderP2VX=4
+LagOrderP2VY=6
+LagOrderP2VZ=8
+! elastic to vel grid differential or interpolation: spatial discretization order
+LagOrderE2VX=4
+LagOrderE2VY=6
+LagOrderE2VZ=8
+! elastic convection terms: spatial discretization order 
+LagOrderElastX1=4
+LagOrderElastY1=6
+LagOrderElastZ1=8
+
+! Imposed gravity vector
+gravity_Imposed=10.d0
+gx=0
+gy=0
+gz=1
+! Imposed external force vector, other than gravity 
+Ext_force_Imposed=0.d0
+Ext_force_x=1
+Ext_force_y=0
+Ext_force_z=0
+! Imposed external torque vector
+Ext_Torque_Imposed=0.d0
+Ext_Torque_x=1
+Ext_Torque_y=0
+Ext_Torque_z=0
+
+! Tolerance related to different iterative algorithms
+tolDAGMG=1e-10 !
+tolGMRES=1e-6
+tolDAGMGElastic=1e-10
+maxErrorElastic= 1d-8
+maxErrorElasticAbs= 1d-12
+! AGMG parameters and no of inner iterations
+iprintDAGMG=6 ! 6 for full output of vector Laplace solver
+iterdagmg=1000
+kiterationMax=1
+
+! Learning rate of weighted Jacobi algorithm for solving polymer constitutive equations
+beta_CrankNich_0U=0.67d0
+beta_CrankNich=0.67d0
+beta_CrankNich_L=0.67d0
+
+! Where to store the data and How much to checkpoint and vts output
+out_path = 'Results'
+checkpointFreq=100
+outputVTSfrequency=100
+! What to output
+outputvtsfile=1
+outputpressurevts=1
+outputvelocityvts=1
+outputlocalDevts=1
+outputpolystretchvts=1
+outputviscousstressvts=1
+outputpolymerstressvts=1
+/
+
+! end of the namelist

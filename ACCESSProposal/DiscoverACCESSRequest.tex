@@ -1,0 +1,40 @@
+\documentclass[hidelinks,12pt]{article}
+\usepackage[left=1in,top=1in,right=1in,bottom=1in]{geometry}
+\usepackage{setspace}
+\singlespacing
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage{epstopdf}
+\usepackage{caption}
+\usepackage{amsmath,accents}
+\captionsetup[figure]{font=footnotesize}
+\usepackage{amsmath,accents}
+\usepackage[labelfont={small}, font={normal}]{subfig}
+\usepackage{amssymb}
+\usepackage{lineno}
+\usepackage{enumitem}
+\usepackage[utf8]{inputenc}
+ \usepackage{url}
+\newcommand{\pa}{\partial}
+\graphicspath{{./Figures/}}
+\usepackage{bibentry}
+\usepackage{natbib}   % omit 'round' option if you prefer square brackets
+\bibliographystyle{abbrvnat}
+
+\begin{document}	
+	\begin{center}
+		{\large \textbf{Morphology and Dynamics of Viscoelastic Trails of Phytoplankton}}\\%\vspace{0.1in}
+\textbf{Supporting grant:} XXX \\
+\textbf{Funding agency and award number:} ???\\
+\textbf{Project lead:} Rahul Chajwa, Stanford University
+\end{center}\vspace{-0.07in}
+\thispagestyle{empty}
+Phytoplankton generate roughly half of global primary production. When cells and aggregates sink, they form a principal conduit for exporting carbon to the deep ocean, regulating carbon-export efficiency and delivering nutrients to deep-sea ecosystems. Many species exude mucus-like exopolymers that envelop cells and create viscoelastic trails and microenvironments that alter effective viscosity, reshape wake structure, and modulate settling velocities. Despite extensive field studies that infer sequestration from bulk populations, a mechanistic understanding at the scale of individual organisms remains incomplete. Recent observations linking cell-level biochemical composition to particulate organic carbon flux underscore this gap and motivate the computational study proposed here: to resolve how the morphology and dynamics of viscoelastic exopolymer trails mediate drag, wake memory, and aggregate settling under representative ocean conditions.
+
+We recently partnered with Arjun Sharma (Cornell University) to leverage his in-house, finite-difference CFD solver for preliminary simulations of sedimenting phytoplankton, \textit{ProlateFluidSolver}. We coupled a viscoelastic flow model with a scalar transport equation for released mucus, first treating the mucus as a Newtonian viscosity-enhancing solute (spatially varying viscosity without elasticity). These simulations reveal a comet-like mucus wake downstream of the particle that closely matches our initial field observations. The wake’s shape and vertical extent are highly sensitive to the Péclet number (ratio of advective to diffusive timescales), and the resulting settling velocity depends strongly on this parameter.
+
+Guided by field measurements, we have identified ocean-relevant mucus properties, including diffusivity and polymer relaxation time. Moving beyond spheres, we will model spheroidal particles to capture the anisotropy of phytoplankton; orientation during settling is expected to be a key control on drag and speed. Critically, the coupling of mucus-induced viscosity gradients, fluid elasticity (finite relaxation time), and particle anisotropy will feed back on orientation dynamics and, in turn, translation. We propose a systematic parametric study over aspect ratio, mucus release rate and diffusivity, relaxation time, polymer mobility and extensibility, and flow Reynolds number to isolate dominant controls on sedimentation, prioritize targets for future field campaigns, and identify regimes that maximize carbon export. As an additional outcome, we will use these results to inform the design of synthetic, phytoplankton-mimicking particles, optimizing aspect ratio and mucus properties, to seed follow-on studies in engineered carbon sequestration.
+
+The code has been benchmarked and used extensively on the Bridges-2 Regular Memory system in prior viscoelastic flow studies. The parameter space (mucus release rate, diffusivity/Peclet number, polymer relaxation time, mobility, maximum extension, and particle aspect ratio) necessitates many independent simulations. Current production runs with \textit{ProlateFluidSolver} on Bridges-2 use $\sim$20 CPU cores per job for $\sim$4–6 days (with 48-hour restarts), yielding stable throughput. To span the space with sufficient resolution we request 1,500,000 core-hours on Bridges-2 Regular Memory (i.e., 1,500,000 ACCESS credits under the Discover program) and 16 TB on Ocean storage. For context, 1.5M core-hours at 20 cores corresponds to $\sim$75,000 wall-clock hours ($\approx$625 five-day runs), which will enable the proposed multi-parameter sweeps and uncertainty-aware replication.
+\end{document} 
