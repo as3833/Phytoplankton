@@ -47,7 +47,11 @@ figures/
 *.nc
 *.csv
 *.png
-*.pdf
 
 # Misc
 *.swp
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.blg
+*.log.gz
